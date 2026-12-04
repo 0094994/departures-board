@@ -1,0 +1,43 @@
+[home]
+lat = 0.0          # decimal degrees, used only to find your nearest stations
+lon = 0.0          # decimal degrees
+
+[trains]
+home_crs = ""   # empty = nearest station to [home]; or a 3-letter CRS code
+dest_crs = ""   # empty = no destination filter
+api_key = ""   # or set RDM_API_KEY (preferred); never commit this file
+arrivals_api_key = ""   # arrivals is a separate product; or set RDM_ARRIVALS_API_KEY
+mock = false   # true = invented trains, no network
+
+[trains.api]
+departures_url = "https://api1.raildata.org.uk/1010-live-departure-board-dep1_2/LDBWS/api/20220120/GetDepartureBoard/{crs}"
+arrivals_url = "https://api1.raildata.org.uk/1010-live-arrival-board-arr/LDBWS/api/20220120/GetArrBoardWithDetails/{crs}"
+
+[trains.board]
+poll_interval_s = 30   # minimum 15
+style = "split_flap"   # "split_flap" or "plain"
+
+[trains.alerts]
+enabled = false   # background alerts, off by default
+poll_interval_s = 60   # minimum 15
+lookahead_min = 90
+delay_threshold_min = 5   # minimum 1
+forget_after_min = 30
+briefing_time = "07:00"   # daily summary of the next 3 services on watch days; "" disables
+alert_on_platform_change = true
+mute_engineering_notices = true
+
+[trains.window]   # only used when alerts are enabled; HH:MM, start before end
+days = ["mon", "tue", "wed", "thu", "fri"]
+morning = ["06:30", "09:30"]
+evening = ["16:00", "19:00"]
+
+[trains.output]
+board_url_template = "https://www.realtimetrains.co.uk/search/detailed/gb-nr:{home_crs}/{date}/{time_from}-{time_to}"
+
+[output]
+desktop_notifications = true
+log_file = "alerts.jsonl"   # empty string disables
+play_sound = false
+quiet_when_gaming = true   # suppress toasts during fullscreen games / presentations
+quiet_processes = []   # extra exe names that mute toasts
